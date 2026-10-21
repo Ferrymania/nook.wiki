@@ -63,7 +63,7 @@ JSON 与对象热缓存由每个 Nook 进程独立维护，默认共用 128 MB �
 
 ## 二进制部署
 
-从 [Releases](https://github.com/Ferrymania/nook/releases) 下载对应系统和架构的压缩包，解压后运行 `nook` / `nook.exe`。发布平台包括 Linux amd64/arm64、Windows amd64/arm64、macOS arm64。
+从 [Releases](https://github.com/Ferrymania/nook/releases) 下载对应系统和架构的压缩包，解压后运行 `nook` / `nook.exe`。发布平台包括 Linux amd64/arm64、Windows amd64、macOS arm64。
 
 二进制内嵌网页资源，仍需配置 PostgreSQL；服务默认端口为 `8080`。FFmpeg / FFprobe 不随单文件程序打包，可在系统设置中指定路径、自动检测或下载安装。Docker 镜像内已安装这两个工具。
 

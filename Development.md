@@ -75,7 +75,7 @@ Windows 程序使用项目 Logo，启动不显示控制台窗口，常驻系统�
 
 PR CI 包含 Go 静态检查、构建、独立 PostgreSQL 测试、前端构建与回归测试，以及 Compose 模板检查。
 
-main、版本 tag 或手动发布都会先通过同一套 CI，测试和构建固定使用同一提交。随后生成 amd64/arm64 Docker 镜像、Release 和 Linux / Windows 的 amd64、arm64 及 macOS arm64 二进制。镜像与单文件程序都含网页资源。
+main、版本 tag 或手动发布都会先通过同一套 CI，测试和构建固定使用同一提交。随后生成 amd64/arm64 Docker 镜像、Release 和 Linux amd64/arm64、Windows amd64、macOS arm64 二进制。镜像与单文件程序都含网页资源。
 
 应用二进制不内嵌 FFmpeg / FFprobe；Docker 镜像会安装这些工具。自动发布不会连接服务器更新容器。
 
