@@ -66,7 +66,7 @@ go build -o nook ./cmd/server
 Windows 本地打包：
 
 ```powershell
-.\scriptsuild-windows.ps1 -Version dev
+.\scripts\build-windows.ps1 -Version dev
 ```
 
 Windows 程序使用项目 Logo，启动不显示控制台窗口，常驻系统托盘。托盘菜单支持打开网页、切换开机自启、查看日志、重启或退出。
