@@ -2,7 +2,7 @@
 
 ## 环境
 
-后端使用 Go 1.26、Gin、GORM 和 PostgreSQL，可选 Redis。前端使用 React 18、Vite、TypeScript、Tailwind CSS 和 Zustand。
+后端使用 Go 1.26、Gin、GORM 和 PostgreSQL，热缓存使用进程内存。前端使用 React 18、Vite、TypeScript、Tailwind CSS 和 Zustand。
 
 Node.js 版本使用仓库 `.nvmrc`（当前为 20.19.0）；前端支持 `^20.19.0 || >=22.12.0`。
 

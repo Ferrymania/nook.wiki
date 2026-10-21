@@ -17,7 +17,7 @@ docker compose up -d --no-deps nook
 
 通过容器管理面板部署时，可在面板中拉取新镜像并重建 Nook 容器。更新后继续使用原有数据挂载与数据库连接参数。
 
-日常更新只拉取 `nook` 服务，不要顺带升级 PostgreSQL / Redis 的基础镜像。数据库大版本升级应按数据库自身流程单独进行。
+日常更新只拉取 `nook` 服务，不要顺带升级 PostgreSQL 的基础镜像。数据库大版本升级应按数据库自身流程单独进行。
 
 默认部署不挂载 Docker socket；网页提供版本提示和命令，镜像更新由部署者在服务器或容器面板执行。
 
@@ -29,11 +29,22 @@ docker compose up -d --no-deps nook
 | PostgreSQL | 媒体索引、用户、观看进度等主数据；默认模板在 `./postgres`，外部数据库在原部署处管理 |
 | 媒体与下载目录 | 实际文件，按自己的存储策略备份 |
 | `./cache` | 图片与转码缓存，可重建 |
-| `./redis` | 热缓存，可重建 |
 
 应用内数据库备份不能代替对配置、密钥和实际媒体文件的备份。PostgreSQL 需要一致性备份；直接复制数据目录前应停止数据库，或使用数据库备份工具。
 
 阅读模块已移除。旧阅读表和文件升级后保留，但不再由应用提供阅读功能或纳入新逻辑备份；恢复旧逻辑备份时会跳过已退役的阅读表，恢复影视数据。
+
+## 旧 Redis 部署迁移
+
+Redis 移除改动见 [PR #34](https://github.com/Ferrymania/nook/pull/34)。升级到包含此改动的版本后，Nook 使用进程内缓存，旧 Redis 缓存可以重建，不涉及 PostgreSQL 主数据迁移。
+
+若仍使用旧版部署文件：
+
+1. 备份原 Compose 文件，保留 PostgreSQL 服务、连接参数、数据目录和 `./data` 挂载。
+2. 移除旧 `redis` 服务及 Nook 的 `depends_on.redis`，删除 `NOOK_CACHE_REDIS_URL` / `NOOK_CACHE_REDIS_PREFIX` 等旧连接配置；配置文件中的旧缓存连接字段也可移除。
+3. 用原有 Nook 服务名重建应用容器。只供 Nook 使用的旧 Redis 容器可在容器管理面板中停止；其他应用共用的 Redis 服务由其原部署继续管理。
+
+新部署直接使用 [部署指南](https://github.com/Ferrymania/nook/wiki/Deployment) 中的两份模板。不要因替换模板而改动已有数据库凭据或数据挂载。
 
 ## 旧 Nook / MeBox 安装升级
 

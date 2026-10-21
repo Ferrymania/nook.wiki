@@ -8,7 +8,6 @@
 | --- | --- | --- |
 | 没有 PostgreSQL | [docker-compose.yml](https://github.com/Ferrymania/nook/blob/main/docker-compose.yml) | Nook + PostgreSQL |
 | 已有 PostgreSQL | [docker-compose.external-postgres.yml](https://github.com/Ferrymania/nook/blob/main/docker-compose.external-postgres.yml) | 只启动 Nook，连接已有数据库 |
-| 需要 Redis 热缓存 | [docker-compose.standard.yml](https://github.com/Ferrymania/nook/blob/main/docker-compose.standard.yml) | Nook + PostgreSQL + Redis |
 
 镜像为 `ghcr.io/ferrymania/nook:latest`，支持 Linux amd64 / arm64。模板直接在 YAML 中配置，无需额外创建 `.env`。
 
@@ -54,11 +53,13 @@ NOOK_DATABASE_DSN: "postgres://数据库用户:数据库密码@数据库地址:5
 
 外部 PostgreSQL 的备份由原部署管理；Nook 的 `./data` 仍需保留。若数据库原本就在旧 Nook / MeBox 的同一份 Compose 中，继续保留原服务、连接参数和数据挂载即可，不必拆分。
 
-## 可选 Redis
+## 运行时缓存
 
-多用户访问、Emby 客户端频繁刷新或首页/列表请求较多时，可选择 `docker-compose.standard.yml`。Redis 是可重建的热缓存，不替代 PostgreSQL。
+JSON 与对象热缓存由每个 Nook 进程独立维护，默认共用 128 MB 内存预算，可在系统设置中调整。缓存按有效期刷新并按容量淘汰，重启后会按需重建；多实例不共享缓存。
 
-已有安装切换模板前，保留原数据库参数和数据目录，避免启动到一个新的空库。详见 [更新与备份](https://github.com/Ferrymania/nook/wiki/Updates-and-Backups)。
+图片与转码另有磁盘缓存策略，不计入这项 JSON / 对象内存预算。主数据仍保存在 PostgreSQL。
+
+已有安装切换模板前，保留原数据库参数和数据目录。旧版部署的缓存切换步骤见 [更新与备份](https://github.com/Ferrymania/nook/wiki/Updates-and-Backups)。
 
 ## 二进制部署
 
