@@ -2,9 +2,9 @@
 
 ## 环境
 
-后端使用 Go 1.26、Gin、GORM 和 PostgreSQL，热缓存使用进程内存。前端使用 React 18、Vite、TypeScript、Tailwind CSS 和 Zustand。
+后端使用 Go 1.26、Gin、GORM 和 PostgreSQL，热缓存使用进程内存。前端使用 React、Vite、TypeScript、Tailwind CSS 4 和 Zustand。
 
-Node.js 版本使用仓库 `.nvmrc`（当前为 20.19.0）；前端支持 `^20.19.0 || >=22.12.0`。
+Node.js 版本以仓库的 `.nvmrc` 为准，当前使用 24.22.1。使用 nvm 时，可在仓库根目录运行 `nvm install` 和 `nvm use`。
 
 ## 本地运行
 
@@ -28,7 +28,7 @@ go run ./cmd/server
 npm --prefix web run dev
 ```
 
-后端默认 `http://127.0.0.1:8080`，前端开发服务为 `http://127.0.0.1:3000`，Vite 把 `/api` 代理到后端。
+后端默认使用 `http://127.0.0.1:18080`，前端开发服务使用 `http://127.0.0.1:3000`。Vite 把 `/api` 请求代理到后端。
 
 ## 测试
 
@@ -55,28 +55,14 @@ git diff --check
 
 完成后执行 `docker stop nook-test-postgres` 关闭本例临时实例。
 
-## 二进制构建
+## 本地构建
 
-构建前先完成前端打包。普通构建示例：
-
-```bash
-go build -o nook ./cmd/server
-```
-
-Windows 本地打包：
-
-```powershell
-.\scripts\build-windows.ps1 -Version dev
-```
-
-Windows 程序使用项目 Logo，启动不显示控制台窗口，常驻系统托盘。托盘菜单支持打开网页、切换开机自启、查看日志、重启或退出。
+构建前先完成前端打包。可以使用 `go build -o nook ./cmd/server` 构建用于本地验证的程序，或通过仓库的 Dockerfile 构建镜像。
 
 ## CI 与发布
 
-PR CI 包含 Go 静态检查、构建、独立 PostgreSQL 测试、前端构建与回归测试，以及 Compose 模板检查。
+PR CI 包含 Go 静态检查、构建、独立 PostgreSQL 测试、前端依赖审计、前端构建与回归测试，以及 Compose 模板检查。
 
-main、版本 tag 或手动发布都会先通过同一套 CI，测试和构建固定使用同一提交。随后生成 amd64/arm64 Docker 镜像、Release 和 Linux amd64/arm64、Windows amd64、macOS arm64 二进制。镜像与单文件程序都含网页资源。
-
-应用二进制不内嵌 FFmpeg / FFprobe；Docker 镜像会安装这些工具。自动发布不会连接服务器更新容器。
+`main`、版本标签或手动触发正式发布时，Build & Publish 先运行同一套 CI，并使用通过验证的提交构建 Linux amd64/arm64 Docker 镜像。镜像包含网页资源、FFmpeg 和 FFprobe。GitHub Releases 提供版本记录与更新说明。服务器更新由部署者执行。
 
 分支、提交信息与 PR 规范见 [CONTRIBUTING.md](https://github.com/Ferrymania/nook/blob/main/CONTRIBUTING.md)，具体兼容修复与打包说明见 [维护说明](https://github.com/Ferrymania/nook/blob/main/docs/fork-media-fixes.md)。

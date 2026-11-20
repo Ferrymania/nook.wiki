@@ -2,7 +2,7 @@
 
 ## 选择部署方式
 
-推荐 Docker Compose。每份模板都可独立使用，不要叠加多个 `-f`。
+Nook 通过 Docker Compose 部署。根据是否已有 PostgreSQL 选择一份模板独立使用。Windows 可在 Docker Desktop 的 Linux 容器模式下部署。
 
 | 场景 | 模板 | 组件 |
 | --- | --- | --- |
@@ -24,9 +24,11 @@ curl -fsSL https://raw.githubusercontent.com/Ferrymania/nook/main/docker-compose
 docker compose up -d
 ```
 
-默认使用部署目录中的 `./media`、`./downloads`；不存在时由 Docker Compose 创建。已有文件需映射自己的真实目录，详见 [路径与媒体库](https://github.com/Ferrymania/nook/wiki/Paths-and-Libraries)。
+默认映射部署目录中的 `./media`，不存在时由 Docker Compose 创建。已有文件需映射自己的实际目录。如果还要在 Nook 中浏览下载目录，可单独配置挂载。详见 [路径与媒体库](https://github.com/Ferrymania/nook/wiki/Paths-and-Libraries)。
 
-浏览器访问 `http://服务器IP:18080`，初始账号为 `admin` / `admin123`，首次登录后修改密码。应用数据在 `./data`，PostgreSQL 主库在 `./postgres`，两者均应保留和备份。
+浏览器访问 `http://服务器IP:18080`，初始账号为 `admin` / `admin123`。使用默认密码登录后，须先修改密码才能进入系统或使用 Emby 兼容客户端。端口被占用时，可把映射改为 `19011:18080`，再访问宿主机的 19011 端口。
+
+应用数据在 `./data`，PostgreSQL 主库在 `./postgres`，两者均应保留和备份。Docker 镜像已包含 FFmpeg 和 FFprobe，随镜像一起更新。
 
 ## 已有 PostgreSQL
 
@@ -60,11 +62,3 @@ JSON 与对象热缓存由每个 Nook 进程独立维护，默认共用 128 MB �
 图片与转码另有磁盘缓存策略，不计入这项 JSON / 对象内存预算。主数据仍保存在 PostgreSQL。
 
 已有安装切换模板前，保留原数据库参数和数据目录。旧版部署的缓存切换步骤见 [更新与备份](https://github.com/Ferrymania/nook/wiki/Updates-and-Backups)。
-
-## 二进制部署
-
-从 [Releases](https://github.com/Ferrymania/nook/releases) 下载对应系统和架构的压缩包，解压后运行 `nook` / `nook.exe`。发布平台包括 Linux amd64/arm64、Windows amd64、macOS arm64。
-
-二进制内嵌网页资源，仍需配置 PostgreSQL；服务默认端口为 `8080`。FFmpeg / FFprobe 不随单文件程序打包，可在系统设置中指定路径、自动检测或下载安装。Docker 镜像内已安装这两个工具。
-
-Windows 程序启动后常驻系统托盘；菜单支持打开网页、查看日志、重启和退出。[开发与构建](https://github.com/Ferrymania/nook/wiki/Development) 包含源码构建步骤。

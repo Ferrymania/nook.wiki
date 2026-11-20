@@ -1,16 +1,16 @@
 # 常见问题
 
-## 扫库或入库很慢
+## 扫描媒体库很慢
 
 先检查 [路径映射](https://github.com/Ferrymania/nook/wiki/Paths-and-Libraries)，确认容器可以访问媒体目录，数据库连接正常。网盘扫描还受远端接口限速和目录规模影响。
 
 开启刮削时自动探测技术信息会额外读取视频，尤其是网盘资源；该开关默认关闭，可在对应媒体库的刮削设置中确认。常用列表由进程内缓存加速，可在系统设置中检查内存预算；多实例分别维护自己的缓存。
 
-## 下载目录没有自动整理
+## 文件没有出现在媒体库里
 
-确认下载目录已通过 `volumes` 挂入 Nook，文件管理中设置的整理源使用容器内路径，执行计划已开启，运行用户对源与目标具有对应权限。
+在「管理媒体库」确认来源目录使用的是容器内路径。文件如果仍在下载目录，可通过「文件管理」移动或链接到媒体库来源，再手动执行扫描。文件操作需要对应的目录权限。
 
-下载器与 Nook 尽量统一使用 `/downloads` 等容器路径；仅在使用旧路径前缀换算时才需额外核对 `NOOK_DOWNLOAD_*`。Nook 负责整理入库，qBittorrent 等下载器需自行部署。
+115 云下载完成后，文件留在所选的网盘暂存目录。同步前请在网盘中将成品放入 STRM 同步范围，详见 [网盘与 Telegram](https://github.com/Ferrymania/nook/wiki/Cloud-and-Telegram)。
 
 ## 硬链接失败：cross-device link
 
@@ -44,7 +44,7 @@ Docker 日志限制通过 `logging.options.max-size` / `max-file` 调整。问�
 
 ## 第三方播放器连不上
 
-确认服务器地址、端口和协议正确，使用 Nook 账号登录。默认 Docker 地址是 `http://服务器IP:18080`，二进制默认端口为 `8080`。
+确认服务器地址、端口和协议正确，使用 Nook 账号登录。默认 Docker 地址是 `http://服务器IP:18080`。使用初始管理员账号时，先在网页上完成默认密码修改。
 
 通过反代部署时核对外部 URL 与 HTTPS 转发头，确认客户端可访问对外地址。服务刚更新后可先检查容器状态与日志：
 
@@ -52,5 +52,9 @@ Docker 日志限制通过 `logging.options.max-size` / `max-file` 调整。问�
 docker compose ps
 docker compose logs --tail=100 nook
 ```
+
+若兼容客户端可以登录但网页显示没有访问权限，请检查管理员在「用户管理 → 用户权限」中设置的网页访问开关。
+
+使用 Emby 兼容客户端复现后，可检查部署目录中 `./data/logs/emby-compat.log` 的请求路径与 HTTP 状态。要判断图片、续播等具体功能，还需核对客户端行为和实际返回内容。
 
 仍无法定位时，按 [贡献规范](https://github.com/Ferrymania/nook/blob/main/CONTRIBUTING.md) 提交部署方式、复现步骤、版本和脱敏日志。

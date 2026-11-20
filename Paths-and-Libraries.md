@@ -7,20 +7,17 @@
 ```yaml
 volumes:
   - /vol1/1000/Media:/media
-  - /vol1/1000/Downloads:/downloads
 ```
 
 以上示例中，网页里的电影目录应填写 `/media/电影`，而不是 `/vol1/1000/Media/电影`。Windows Docker Desktop 可使用 `"D:/Media:/media"` 形式。
 
-需要自动整理、重命名或入库时，媒体挂载必须可写；只有仅扫描和播放现有文件时才考虑只读挂载。
+需要在 Nook 中重命名或移动实际文件时，媒体挂载必须可写。只扫描和播放已有文件的目录可设为只读。
 
-## 下载器与自动整理
+## 管理下载目录中的文件
 
-下载器与 Nook 尽量使用一致的容器路径，例如都把下载目录挂载到 `/downloads`。qBittorrent 等下载器自行部署，Nook 负责文件管理与目录整理入库。
+如果要在 Nook 中浏览下载目录，可在 Compose 的 `volumes` 下添加挂载，例如 `/vol1/1000/Downloads:/media/downloads`。将该目录放在用于浏览的 `/media` 下，同时避开实际配置为媒体库来源的目录。下载器自行部署，可在「文件管理」手动复制、移动或链接文件。把文件放入媒体库来源目录后，即可通过媒体库扫描入库。
 
-在文件管理中把下载目录设为整理源，再按需要配置整理方式与执行计划。确认源目录、目标目录对容器可见，且运行用户具有对应读写权限。
-
-若下载器只能返回宿主机路径，可按需使用旧路径前缀换算配置：`NOOK_MEDIA_DIR` / `NOOK_MEDIA_CONTAINER_DIR`、`NOOK_DOWNLOAD_DIR` / `NOOK_DOWNLOAD_CONTAINER_DIR`。这些配置不创建 Docker 挂载，也不能代替媒体库目录迁移。
+Telegram 提交的 115 云下载保存在账号所选的网盘暂存目录。详见 [网盘与 Telegram](https://github.com/Ferrymania/nook/wiki/Cloud-and-Telegram)。
 
 ## 更换已有媒体库目录
 
